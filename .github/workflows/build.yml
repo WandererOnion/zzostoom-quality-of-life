@@ -1,0 +1,47 @@
+name: Build DLL
+
+# Builds zzostoom_qol.dll on every push to these branches, or on demand
+# (Actions tab -> Build DLL -> Run workflow). The result is an artifact zip on the run page.
+on:
+  push:
+    branches: [hide-buff-in-menus, main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install MinGW-w64
+        run: sudo apt-get update && sudo apt-get install -y g++-mingw-w64-x86-64-posix
+
+      - name: Build
+        run: bash tools/build_linux.sh build/zzostoom_qol.dll
+
+      - name: Package
+        run: |
+          short=$(git rev-parse --short HEAD)
+          echo "SHORT_SHA=$short" >> "$GITHUB_ENV"
+          mkdir -p dist
+          cp build/zzostoom_qol.dll LICENSE THIRD_PARTY_NOTICES.txt dist/
+          cat > dist/NOTICE.txt <<NOTICE
+          This is a MODIFIED, unofficial build of "zzostoom Quality of Life" 1.2.0.
+
+          Original author: zzostoom - https://github.com/EneSuckSoi/zzostoom-quality-of-life
+          Source of this build: https://github.com/${GITHUB_REPOSITORY} (commit $short, branch ${GITHUB_REF_NAME})
+          Changes: see FORK_CHANGES.md in that repository.
+          Built with mingw-w64 GCC on GitHub Actions, not the author's llvm-mingw.
+
+          Not for sale. See LICENSE and THIRD_PARTY_NOTICES.txt.
+          NOTICE
+          ls -la dist
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: zzostoom_qol-${{ env.SHORT_SHA }}
+          path: dist/*
+          if-no-files-found: error

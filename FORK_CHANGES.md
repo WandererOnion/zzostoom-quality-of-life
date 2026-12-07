@@ -46,5 +46,8 @@ visible there. Enemy bars, focus bar and your own poise bar are not hidden in me
 
 ## Building
 
-The tested binary for this change was cross-compiled with mingw-w64 (GCC). The original
-`build.py` (llvm-mingw) should work too but was not run for this fork.
+- **GitHub Actions** (`.github/workflows/build.yml`): every push to `hide-buff-in-menus` or `main`, or a
+  manual run (Actions tab -> Build DLL -> Run workflow), builds the DLL with `tools/build_linux.sh`
+  (mingw-w64 GCC). The zip with the DLL, LICENSE, THIRD_PARTY_NOTICES.txt and a NOTICE is an
+  artifact at the bottom of the run page.
+- The original `build.py` (llvm-mingw, Windows) is unchanged but was not run for this fork.
