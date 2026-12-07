@@ -510,7 +510,9 @@ void Draw() {
     // ---- buffs ----
     if (cfg.hud_buffs) {
         buffs::Update(cfg.hud_buffs_unnamed);
-        DrawBuffs(dl, buffs::List(), s, BuffOrigin(display), cfg.hud_buffs_grow_up);
+        const bool menu_open = game::MenuOpen(cfg.log_menu_state);
+        if (!(cfg.hud_buffs_hide_in_menus && menu_open))
+            DrawBuffs(dl, buffs::List(), s, BuffOrigin(display), cfg.hud_buffs_grow_up);
     }
 }
 

@@ -77,6 +77,8 @@ std::vector<Field> Fields() {
         {L"hud", L"buffs_x", Type::kFloat, &c.hud_buffs_x},
         {L"hud", L"buffs_y", Type::kFloat, &c.hud_buffs_y},
         {L"hud", L"buffs_grow_up", Type::kBool, &c.hud_buffs_grow_up},
+        {L"hud", L"buffs_hide_in_menus", Type::kBool, &c.hud_buffs_hide_in_menus},
+        {L"hud", L"log_menu_state", Type::kBool, &c.log_menu_state},
         {L"hud", L"status", Type::kBool, &c.hud_status},
         {L"controls", L"instant_roll", Type::kBool, &c.instant_roll},
         {L"controls", L"roll_button", Type::kString, &c.roll_button},

@@ -48,6 +48,8 @@ struct Config {
     float hud_buffs_x = 2.2f;        // buff list position, % of the screen width / height
     float hud_buffs_y = 21.5f;       // (top of the list, or its bottom when it grows upwards)
     bool hud_buffs_grow_up = false;  // new rows go above the first one
+    bool hud_buffs_hide_in_menus = true;  // hide the buff list while a game menu or the map is open
+    bool log_menu_state = false;     // write every change of the menu-open state to the log (troubleshooting)
     bool hud_status = true;          // enemy status build-up bars (blood loss, frostbite...)
 
     // Controls
