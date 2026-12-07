@@ -6,6 +6,7 @@
 #include <cstdarg>
 #include <chrono>
 #include <cstdio>
+#include <cstring>
 #include <mutex>
 #include <vector>
 
@@ -273,6 +274,9 @@ void DrawHudTab() {
     Check("Grow upwards", &c.hud_buffs_grow_up,
           "New buffs are added above the first one instead of below it, so the list can sit at "
           "the bottom of the screen.");
+    Check("Hide while a menu is open", &c.hud_buffs_hide_in_menus,
+          "Hides the buff list while the start menu, equipment, inventory or the map is open, so it does "
+          "not cover them.");
     ImGui::EndDisabled();
     if (c.hud_buffs) {
         const std::string status = buffs::Status();
@@ -470,6 +474,10 @@ void DrawSettingsTab() {
     }
     Check("Block game keyboard/mouse input while the menu is open", &c.block_game_input);
     Check("Show a short hint when the game starts", &c.show_hint);
+    Check("Write detailed run log", &c.log_menu_state,
+          "Writes extra lines to zzostoom_qol.log: every change of the game's menu-open state. Only needed "
+          "to report a menu that does not hide the buff list; leave it off otherwise. Start-up messages "
+          "are always logged.");
 
     Separator("About");
     ImGui::Text("zzostoom Quality of Life v%s", kModVersion);

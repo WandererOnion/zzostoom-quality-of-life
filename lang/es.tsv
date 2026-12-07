@@ -143,3 +143,7 @@ An icon and a bar under the enemy bars while blood loss, frostbite, poison, scar
 the game's pause code was not found (game updated?)	no se encontró el código de pausa del juego (¿juego actualizado?)
 Sideways	Lateral
 Moves the camera to the right (or left, below 0) for an over-the-shoulder view. Aiming and lock-on are not affected. This part of the camera does not avoid walls, so keep it small in tight places.	Mueve la cámara a la derecha (o a la izquierda, por debajo de 0) para una vista sobre el hombro. Apuntar y fijar objetivo no cambian. Esta parte de la cámara no esquiva paredes, así que mantenla pequeña en sitios estrechos.
+Hide while a menu is open	Ocultar con un menú abierto
+Hides the buff list while the start menu, equipment, inventory or the map is open, so it does not cover them.	Oculta la lista de mejoras mientras el menú de inicio, el equipo, el inventario o el mapa están abiertos, para que no los tape.
+Write detailed run log	Escribir registro de ejecución detallado
+Writes extra lines to zzostoom_qol.log: every change of the game's menu-open state. Only needed to report a menu that does not hide the buff list; leave it off otherwise. Start-up messages are always logged.	Escribe líneas adicionales en zzostoom_qol.log: cada cambio de estado de los menús del juego. Solo hace falta para informar de un menú que no oculta la lista de mejoras; déjalo desactivado si no. Los mensajes de inicio siempre se registran.

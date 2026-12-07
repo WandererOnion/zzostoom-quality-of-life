@@ -143,3 +143,7 @@ An icon and a bar under the enemy bars while blood loss, frostbite, poison, scar
 the game's pause code was not found (game updated?)	oyunun duraklatma kodu bulunamadı (oyun güncellendi mi?)
 Sideways	Yana kaydırma
 Moves the camera to the right (or left, below 0) for an over-the-shoulder view. Aiming and lock-on are not affected. This part of the camera does not avoid walls, so keep it small in tight places.	Omuz üstü görünüm için kamerayı sağa (0'ın altında sola) kaydırır. Nişan alma ve kilitlenme etkilenmez. Bu kaydırma duvarlardan kaçınmaz; dar yerlerde küçük tut.
+Hide while a menu is open	Menü açıkken gizle
+Hides the buff list while the start menu, equipment, inventory or the map is open, so it does not cover them.	Başlangıç menüsü, ekipman, envanter veya harita açıkken buff listesini gizler, böylece bunları örtmez.
+Write detailed run log	Ayrıntılı çalışma günlüğünü kaydet
+Writes extra lines to zzostoom_qol.log: every change of the game's menu-open state. Only needed to report a menu that does not hide the buff list; leave it off otherwise. Start-up messages are always logged.	zzostoom_qol.log dosyasına ek satırlar yazar: oyunun menü durumundaki her değişiklik. Yalnızca buff listesini gizlemeyen bir menüyü bildirmek için gerekir; aksi halde kapalı bırakın. Başlangıç mesajları her zaman kaydedilir.

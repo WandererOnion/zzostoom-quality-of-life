@@ -143,3 +143,7 @@ An icon and a bar under the enemy bars while blood loss, frostbite, poison, scar
 the game's pause code was not found (game updated?)	未找到游戏的暂停代码（游戏已更新？）
 Sideways	左右偏移
 Moves the camera to the right (or left, below 0) for an over-the-shoulder view. Aiming and lock-on are not affected. This part of the camera does not avoid walls, so keep it small in tight places.	将镜头向右（小于 0 时向左）移动，形成越肩视角。瞄准和锁定不受影响。这部分偏移不会避开墙壁，在狭窄地方请设小一点。
+Hide while a menu is open	打开菜单时隐藏
+Hides the buff list while the start menu, equipment, inventory or the map is open, so it does not cover them.	打开开始菜单、装备、物品栏或地图时隐藏增益列表，避免遮挡这些界面。
+Write detailed run log	记录详细运行日志
+Writes extra lines to zzostoom_qol.log: every change of the game's menu-open state. Only needed to report a menu that does not hide the buff list; leave it off otherwise. Start-up messages are always logged.	向 zzostoom_qol.log 额外写入游戏菜单状态的每次变化。只有在反馈某个菜单没有隐藏 buff 列表时才需要，平时请保持关闭。启动信息始终会被记录。

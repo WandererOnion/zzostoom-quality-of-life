@@ -143,3 +143,7 @@ An icon and a bar under the enemy bars while blood loss, frostbite, poison, scar
 the game's pause code was not found (game updated?)	ゲームのポーズ処理が見つかりません（ゲームが更新された？）
 Sideways	左右
 Moves the camera to the right (or left, below 0) for an over-the-shoulder view. Aiming and lock-on are not affected. This part of the camera does not avoid walls, so keep it small in tight places.	肩越し視点のためにカメラを右へ（0未満なら左へ）ずらします。照準とロックオンには影響しません。このずれは壁を避けないので、狭い場所では小さめにしてください。
+Hide while a menu is open	メニューを開いている間は隠す
+Hides the buff list while the start menu, equipment, inventory or the map is open, so it does not cover them.	スタートメニュー、装備、持ち物、マップを開いている間はバフ一覧を隠し、画面を覆わないようにします。
+Write detailed run log	詳細な動作ログを記録する
+Writes extra lines to zzostoom_qol.log: every change of the game's menu-open state. Only needed to report a menu that does not hide the buff list; leave it off otherwise. Start-up messages are always logged.	zzostoom_qol.log にゲームのメニュー状態の変化を追加で書き込みます。バフ一覧が隠れないメニューを報告するときだけ必要です。通常はオフのままにしてください。起動時のメッセージは常に記録されます。
