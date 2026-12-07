@@ -147,3 +147,4 @@ Hide while a menu is open	Скрывать при открытом меню
 Hides the buff list while the start menu, equipment, inventory or the map is open, so it does not cover them.	Скрывает список баффов, пока открыто главное меню, снаряжение, инвентарь или карта, чтобы он не закрывал их.
 Write detailed run log	Вести подробный журнал работы
 Writes extra lines to zzostoom_qol.log: every change of the game's menu-open state. Only needed to report a menu that does not hide the buff list; leave it off otherwise. Start-up messages are always logged.	Записывает в zzostoom_qol.log дополнительные строки: каждое изменение состояния меню игры. Нужно только чтобы сообщить о меню, которое не скрывает список баффов; иначе оставьте выключенным. Сообщения при запуске записываются всегда.
+Window transparency	Прозрачность окна

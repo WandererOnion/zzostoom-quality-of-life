@@ -5,6 +5,7 @@
 #include <algorithm>
 #include <cstdio>
 #include <cstdlib>
+#include <cstring>
 #include <vector>
 #include <atomic>
 
@@ -52,6 +53,11 @@ std::vector<Field> Fields() {
         {L"menu", L"ui_scale", Type::kFloat, &c.ui_scale},
         {L"menu", L"block_game_input", Type::kBool, &c.block_game_input},
         {L"menu", L"show_hint", Type::kBool, &c.show_hint},
+        {L"menu", L"window_transparency", Type::kInt, &c.menu_transparency},
+        {L"window", L"x", Type::kFloat, &c.win_x},
+        {L"window", L"y", Type::kFloat, &c.win_y},
+        {L"window", L"w", Type::kFloat, &c.win_w},
+        {L"window", L"h", Type::kFloat, &c.win_h},
         {L"camera", L"enabled", Type::kBool, &c.camera},
         {L"camera", L"distance", Type::kFloat, &c.cam_distance},
         {L"camera", L"fov_add", Type::kFloat, &c.cam_fov},
@@ -102,6 +108,33 @@ std::wstring ToWide(const std::string& s) {
     return buf;
 }
 
+// Older versions kept the menu window's position and size in zzostoom_qol_layout.ini (Dear ImGui's
+// own file). Reads them from there once so that the window stays where the user put it.
+void ImportOldLayout(const std::wstring& dll_dir) {
+    const std::wstring path = dll_dir + L"\\zzostoom_qol_layout.ini";
+    FILE* f = _wfopen(path.c_str(), L"rb");
+    if (!f) return;
+    bool in_main = false;
+    float x = -1, y = -1, w = -1, h = -1;
+    char line[256];
+    while (std::fgets(line, sizeof(line), f)) {
+        if (line[0] == '[') {
+            in_main = std::strncmp(line, "[Window][zz_qol_main]", 21) == 0;
+        } else if (in_main) {
+            std::sscanf(line, "Pos=%f,%f", &x, &y);
+            std::sscanf(line, "Size=%f,%f", &w, &h);
+        }
+    }
+    std::fclose(f);
+    if (w > 0 && h > 0 && x > -10000 && y > -10000) {
+        g_config.win_x = x;
+        g_config.win_y = y;
+        g_config.win_w = w;
+        g_config.win_h = h;
+        ZZ_LOG("Window position imported from zzostoom_qol_layout.ini (that file is no longer used)");
+    }
+}
+
 }  // namespace
 
 const char* const* KeyNames(int* count) {
@@ -150,6 +183,8 @@ void Load(const std::wstring& dll_dir) {
         }
     }
     auto& c = g_config;
+    if (c.win_w < 0) ImportOldLayout(dll_dir);  // no saved window position yet
+    c.menu_transparency = std::clamp(c.menu_transparency, 0, 90);
     if (!KeyFromName(c.menu_key)) c.menu_key = "HOME";
     c.menu_hold_ms = std::clamp(c.menu_hold_ms, 200, 2000);
     c.cam_distance = std::clamp(c.cam_distance, 0.3f, 3.0f);

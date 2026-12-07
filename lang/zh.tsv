@@ -147,3 +147,4 @@ Hide while a menu is open	打开菜单时隐藏
 Hides the buff list while the start menu, equipment, inventory or the map is open, so it does not cover them.	打开开始菜单、装备、物品栏或地图时隐藏增益列表，避免遮挡这些界面。
 Write detailed run log	记录详细运行日志
 Writes extra lines to zzostoom_qol.log: every change of the game's menu-open state. Only needed to report a menu that does not hide the buff list; leave it off otherwise. Start-up messages are always logged.	向 zzostoom_qol.log 额外写入游戏菜单状态的每次变化。只有在反馈某个菜单没有隐藏 buff 列表时才需要，平时请保持关闭。启动信息始终会被记录。
+Window transparency	窗口透明度

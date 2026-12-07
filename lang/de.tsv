@@ -147,3 +147,4 @@ Hide while a menu is open	Bei geöffnetem Menü ausblenden
 Hides the buff list while the start menu, equipment, inventory or the map is open, so it does not cover them.	Blendet die Buff-Liste aus, solange das Startmenü, die Ausrüstung, das Inventar oder die Karte geöffnet ist, damit sie nichts verdeckt.
 Write detailed run log	Detailliertes Laufprotokoll schreiben
 Writes extra lines to zzostoom_qol.log: every change of the game's menu-open state. Only needed to report a menu that does not hide the buff list; leave it off otherwise. Start-up messages are always logged.	Schreibt zusätzliche Zeilen in zzostoom_qol.log: jede Änderung des Menüstatus des Spiels. Nur nötig, um ein Menü zu melden, das die Buff-Liste nicht ausblendet; sonst ausgeschaltet lassen. Startmeldungen werden immer protokolliert.
+Window transparency	Fenstertransparenz

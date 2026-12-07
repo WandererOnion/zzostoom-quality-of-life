@@ -3,6 +3,7 @@
 #include <windows.h>
 
 #include <algorithm>
+#include <cmath>
 #include <cstdarg>
 #include <chrono>
 #include <cstdio>
@@ -32,7 +33,7 @@ using i18n::T;
 
 constexpr const char* kModVersion = "1.2.0";
 
-const char* const kTabs[] = {"Camera", "Combat HUD", "Controls", "Performance", "Misc", "Settings"};
+const char* const kTabs[] = {"Combat HUD", "Camera", "Controls", "Performance", "Misc", "Settings"};
 constexpr int kTabCount = 6;
 
 const ImVec4 kGold(0.92f, 0.78f, 0.42f, 1.0f);
@@ -472,6 +473,9 @@ void DrawSettingsTab() {
         c.ui_scale = scale;
         config::Save();
     }
+    ImGui::SetNextItemWidth(220 * g_scale);
+    ImGui::SliderInt(Id("Window transparency").c_str(), &c.menu_transparency, 0, 90, "%d %%");
+    SaveIfEdited();
     Check("Block game keyboard/mouse input while the menu is open", &c.block_game_input);
     Check("Show a short hint when the game starts", &c.show_hint);
     Check("Write detailed run log", &c.log_menu_state,
@@ -589,9 +593,23 @@ void Draw(bool menu_open) {
         return;
     }
     const ImVec2 display = ImGui::GetIO().DisplaySize;
-    ImGui::SetNextWindowSize(ImVec2(820 * g_scale, 620 * g_scale), ImGuiCond_FirstUseEver);
-    ImGui::SetNextWindowPos(ImVec2(display.x * 0.5f, display.y * 0.5f), ImGuiCond_FirstUseEver,
-                            ImVec2(0.5f, 0.5f));
+    config::Config& cfg = config::Get();
+    const bool saved_layout = cfg.win_w > 0 && cfg.win_h > 0;
+    if (saved_layout) {
+        ImGui::SetNextWindowSize(ImVec2(cfg.win_w, cfg.win_h), ImGuiCond_FirstUseEver);
+        ImGui::SetNextWindowPos(ImVec2(cfg.win_x, cfg.win_y), ImGuiCond_FirstUseEver);
+    } else {
+        ImGui::SetNextWindowSize(ImVec2(820 * g_scale, 620 * g_scale), ImGuiCond_FirstUseEver);
+        ImGui::SetNextWindowPos(ImVec2(display.x * 0.5f, display.y * 0.5f), ImGuiCond_FirstUseEver,
+                                ImVec2(0.5f, 0.5f));
+    }
+    // Background transparency of the menu window (text and widgets stay opaque).
+    {
+        const float opaque = 1.0f - 0.01f * static_cast<float>(std::clamp(cfg.menu_transparency, 0, 90));
+        ImVec4* colors = ImGui::GetStyle().Colors;
+        colors[ImGuiCol_WindowBg].w = opaque;
+        colors[ImGuiCol_ChildBg].w = 0.60f * opaque;
+    }
     if (g_focus_request) {
         ImGui::SetNextWindowFocus();
         g_focus_request = false;
@@ -621,8 +639,8 @@ void Draw(bool menu_open) {
                 if (!ImGui::BeginTabItem(tab_label.c_str(), nullptr, flags)) continue;
                 g_current_tab = t;
                 switch (t) {
-                    case 0: DrawCameraTab(); break;
-                    case 1: DrawHudTab(); break;
+                    case 0: DrawHudTab(); break;
+                    case 1: DrawCameraTab(); break;
                     case 2: DrawControlsTab(); break;
                     case 3: DrawPerformanceTab(); break;
                     case 4: DrawMiscTab(); break;
@@ -633,7 +651,18 @@ void Draw(bool menu_open) {
             ImGui::EndTabBar();
         }
     }
+    // Remember where the user put the window; saved when the mouse is released, not while dragging.
+    const ImVec2 pos = ImGui::GetWindowPos(), size = ImGui::GetWindowSize();
     ImGui::End();
+    if (!ImGui::IsMouseDown(ImGuiMouseButton_Left) &&
+        (std::fabs(pos.x - cfg.win_x) > 0.5f || std::fabs(pos.y - cfg.win_y) > 0.5f ||
+         std::fabs(size.x - cfg.win_w) > 0.5f || std::fabs(size.y - cfg.win_h) > 0.5f)) {
+        cfg.win_x = pos.x;
+        cfg.win_y = pos.y;
+        cfg.win_w = size.x;
+        cfg.win_h = size.y;
+        config::Save();
+    }
     if (!open) overlay::SetMenuOpen(false);
 }
 

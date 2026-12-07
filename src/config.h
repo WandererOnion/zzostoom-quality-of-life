@@ -17,6 +17,10 @@ struct Config {
     float ui_scale = 0.0f;         // 0 = automatic (based on screen height)
     bool block_game_input = true;  // block keyboard/mouse game input while the menu is open
     bool show_hint = true;         // short "menu: HOME" hint after the game starts
+    int menu_transparency = 50;    // % of transparency of the menu window background (0 = opaque)
+    // Position and size of the menu window, saved here (not in a separate ImGui ini file).
+    // Negative = never saved: the window is centred with its default size.
+    float win_x = -1.0f, win_y = -1.0f, win_w = -1.0f, win_h = -1.0f;
 
     // Camera (applied to every row of the game's LockCamParam, in memory only)
     bool camera = true;

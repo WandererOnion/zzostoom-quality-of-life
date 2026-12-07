@@ -96,7 +96,6 @@ struct Renderer {
     Slot slots[kSlots];
     UINT slot_next = 0;
     DXGI_FORMAT format = DXGI_FORMAT_UNKNOWN;
-    std::string imgui_ini_utf8;
 };
 Renderer g_r;
 std::recursive_mutex g_render_mutex;
@@ -226,7 +225,7 @@ bool InitRenderer(IDXGISwapChain3* sc, ID3D12CommandQueue* queue) {
     IMGUI_CHECKVERSION();
     ImGui::CreateContext();
     ImGuiIO& io = ImGui::GetIO();
-    io.IniFilename = g_r.imgui_ini_utf8.empty() ? nullptr : g_r.imgui_ini_utf8.c_str();
+    io.IniFilename = nullptr;  // window position and size are saved in zzostoom_qol.ini (config.cpp)
     io.ConfigFlags |= ImGuiConfigFlags_NavEnableKeyboard | ImGuiConfigFlags_NavEnableGamepad;
 
     RECT rc{};
@@ -651,12 +650,6 @@ bool Install() {
     GetModuleFileNameW(self, dll_path, MAX_PATH);
     std::wstring dir(dll_path);
     dir = dir.substr(0, dir.find_last_of(L"\\/"));
-    const std::wstring ini = dir + L"\\zzostoom_qol_layout.ini";
-    int n = WideCharToMultiByte(CP_UTF8, 0, ini.c_str(), -1, nullptr, 0, nullptr, nullptr);
-    g_r.imgui_ini_utf8.assign(n > 0 ? n - 1 : 0, '\0');
-    WideCharToMultiByte(CP_UTF8, 0, ini.c_str(), -1, g_r.imgui_ini_utf8.data(), n, nullptr,
-                        nullptr);
-
     MH_STATUS s = MH_Initialize();
     if (s != MH_OK && s != MH_ERROR_ALREADY_INITIALIZED) {
         ZZ_LOG("MH_Initialize failed (%d)", static_cast<int>(s));

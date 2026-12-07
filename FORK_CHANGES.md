@@ -14,7 +14,14 @@ This fork is unofficial. All credit for the mod goes to the original author; the
 - **Write detailed run log** (Settings tab, Menu; `[hud] log_menu_state`, default off). Writes every
   change of the menu-open state to `zzostoom_qol.log`. Only needed to report a menu that does not
   hide the buff list.
-- Menu texts for both options in all 10 languages.
+- **Window transparency** slider (Settings tab, Menu; `[menu] window_transparency`, 0-90 %, default
+  50). Makes the menu window background see-through; text and widgets stay opaque.
+- **Combat HUD is now the first tab**, before Camera.
+- **One config file.** The menu window's position and size are saved in `zzostoom_qol.ini`
+  (`[window] x, y, w, h`) instead of the separate `zzostoom_qol_layout.ini`, which is no longer
+  created or read. If an old `zzostoom_qol_layout.ini` exists and `zzostoom_qol.ini` has no
+  `[window]` section yet, the old position is imported once; the old file can then be deleted.
+- Menu texts for the new options in all 10 languages.
 
 ## How the menu state is detected
 

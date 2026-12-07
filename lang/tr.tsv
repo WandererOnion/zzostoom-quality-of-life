@@ -147,3 +147,4 @@ Hide while a menu is open	Menü açıkken gizle
 Hides the buff list while the start menu, equipment, inventory or the map is open, so it does not cover them.	Başlangıç menüsü, ekipman, envanter veya harita açıkken buff listesini gizler, böylece bunları örtmez.
 Write detailed run log	Ayrıntılı çalışma günlüğünü kaydet
 Writes extra lines to zzostoom_qol.log: every change of the game's menu-open state. Only needed to report a menu that does not hide the buff list; leave it off otherwise. Start-up messages are always logged.	zzostoom_qol.log dosyasına ek satırlar yazar: oyunun menü durumundaki her değişiklik. Yalnızca buff listesini gizlemeyen bir menüyü bildirmek için gerekir; aksi halde kapalı bırakın. Başlangıç mesajları her zaman kaydedilir.
+Window transparency	Pencere şeffaflığı
