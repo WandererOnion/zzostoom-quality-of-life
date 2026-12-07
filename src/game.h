@@ -68,6 +68,11 @@ uintptr_t WorldChrMan();
 uintptr_t PlayerIns();
 uintptr_t ChrModule(uintptr_t chr, ptrdiff_t module_offset);
 bool InGame();
+// A game menu (start menu, equipment, inventory...) or the full map is open. Read from two state
+// bytes of CSMenuManImp (+0x1C menus, +0x1D map / quit dialog), found by logging them in-game on
+// eldenring.exe 2.7.2.0. Returns false when the object is unknown.
+// log_changes: write every change of the two bytes to the log (for troubleshooting).
+bool MenuOpen(bool log_changes = false);
 bool Riding();  // on Torrent
 // Number of players in the world (you included); > 1 in co-op / invasions.
 int PlayerCount();

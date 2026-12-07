@@ -198,6 +198,20 @@ bool InGame() {
     return max_hp && *max_hp > 0 && *max_hp < 100000;
 }
 
+bool MenuOpen(bool log_changes) {
+    const uintptr_t menu = Singleton("CSMenuManImp");
+    if (!menu) return false;
+    uint8_t state[2] = {};
+    if (!mem::ReadRaw(menu + 0x1C, state, sizeof(state))) return false;
+    const bool open = state[0] != 0 || state[1] != 0;
+    static uint8_t last_state[2] = {};
+    if (log_changes && std::memcmp(state, last_state, 2) != 0) {
+        ZZ_LOG("MenuOpen: %d (CSMenuManImp+0x1C = %02X, +0x1D = %02X)", open ? 1 : 0, state[0], state[1]);
+    }
+    std::memcpy(last_state, state, 2);
+    return open;
+}
+
 namespace {
 
 enum class Kind : uint8_t { kUnknown, kPlayer, kNpc, kOther };
