@@ -1,5 +1,11 @@
 # zzostoom Quality of Life
 
+> **Modified fork.** This is an unofficial modified version of
+> [zzostoom Quality of Life](https://github.com/EneSuckSoi/zzostoom-quality-of-life) 1.2.0 by zzostoom.
+> It adds an option to hide the buff list while a game menu or the map is open (see
+> [FORK_CHANGES.md](FORK_CHANGES.md)). It is not the official release; get that from the original
+> repository or Nexus Mods. Original LICENSE and THIRD_PARTY_NOTICES are kept unchanged. Not for sale.
+
 **Camera, Sekiro-style stance bars, instant roll and FPS unlock for Elden Ring, in one in-game menu.**
 
 Loaded by [Mod Engine 3](https://github.com/garyttierney/me3) as a DLL. Nothing is written to `regulation.bin` or any other game file: the mod edits the game in memory while it runs, so it works next to regulation mods and with **Seamless Co-op**. Keyboard/mouse and controller, menu in 10 languages.
