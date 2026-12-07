@@ -474,7 +474,7 @@ void DrawSettingsTab() {
         config::Save();
     }
     ImGui::SetNextItemWidth(220 * g_scale);
-    ImGui::SliderInt(Id("Window transparency").c_str(), &c.menu_transparency, 0, 90, "%d %%");
+    ImGui::SliderInt(Id("Window transparency").c_str(), &c.menu_transparency, 0, 100, "%d %%");
     SaveIfEdited();
     Check("Block game keyboard/mouse input while the menu is open", &c.block_game_input);
     Check("Show a short hint when the game starts", &c.show_hint);
@@ -605,7 +605,7 @@ void Draw(bool menu_open) {
     }
     // Background transparency of the menu window (text and widgets stay opaque).
     {
-        const float opaque = 1.0f - 0.01f * static_cast<float>(std::clamp(cfg.menu_transparency, 0, 90));
+        const float opaque = 1.0f - 0.01f * static_cast<float>(std::clamp(cfg.menu_transparency, 0, 100));
         ImVec4* colors = ImGui::GetStyle().Colors;
         colors[ImGuiCol_WindowBg].w = opaque;
         colors[ImGuiCol_ChildBg].w = 0.60f * opaque;

@@ -184,7 +184,7 @@ void Load(const std::wstring& dll_dir) {
     }
     auto& c = g_config;
     if (c.win_w < 0) ImportOldLayout(dll_dir);  // no saved window position yet
-    c.menu_transparency = std::clamp(c.menu_transparency, 0, 90);
+    c.menu_transparency = std::clamp(c.menu_transparency, 0, 100);
     if (!KeyFromName(c.menu_key)) c.menu_key = "HOME";
     c.menu_hold_ms = std::clamp(c.menu_hold_ms, 200, 2000);
     c.cam_distance = std::clamp(c.cam_distance, 0.3f, 3.0f);

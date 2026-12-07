@@ -14,7 +14,7 @@ This fork is unofficial. All credit for the mod goes to the original author; the
 - **Write detailed run log** (Settings tab, Menu; `[hud] log_menu_state`, default off). Writes every
   change of the menu-open state to `zzostoom_qol.log`. Only needed to report a menu that does not
   hide the buff list.
-- **Window transparency** slider (Settings tab, Menu; `[menu] window_transparency`, 0-90 %, default
+- **Window transparency** slider (Settings tab, Menu; `[menu] window_transparency`, 0-100 %, default
   50). Makes the menu window background see-through; text and widgets stay opaque.
 - **Combat HUD is now the first tab**, before Camera.
 - **One config file.** The menu window's position and size are saved in `zzostoom_qol.ini`
